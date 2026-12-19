@@ -1,0 +1,145 @@
+﻿@model TechZone.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<style>
+    .category-delete-page {
+        background: #f1f5f9;
+        padding: 45px 15px;
+        border-radius: 16px;
+    }
+
+    .category-delete-card {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(0,0,0,.09);
+    }
+
+    .category-delete-header {
+        background: linear-gradient(135deg, #7f1d1d, #dc2626);
+        color: white;
+        padding: 28px;
+    }
+
+    .category-delete-body {
+        padding: 30px;
+    }
+
+    .category-delete-image {
+        width: 170px;
+        height: 140px;
+        object-fit: contain;
+        background: #f8fafc;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 8px;
+    }
+
+    .confirm-delete-btn {
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+        .confirm-delete-btn:hover {
+            background: #991b1b;
+            color: white;
+        }
+</style>
+
+<div class="category-delete-page">
+
+    <div class="category-delete-card">
+
+        <div class="category-delete-header">
+            <h2 class="fw-bold mb-2">
+                <i class="bi bi-trash"></i>
+                Delete Category
+            </h2>
+
+            <p class="mb-0">
+                Review the category before confirming.
+            </p>
+        </div>
+
+        <div class="category-delete-body">
+
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                Are you sure you want to delete this category?
+            </div>
+
+            <div class="text-center mb-4">
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl"
+                         alt="Category image"
+                         class="category-delete-image" />
+                }
+                else
+                {
+                    <i class="bi bi-grid display-1 text-secondary"></i>
+                }
+            </div>
+
+            <h4 class="fw-bold">@Model.Name</h4>
+
+            <p class="text-muted">
+                @(Model.Description ?? "No description available.")
+            </p>
+
+            <div class="mb-4">
+                <strong>Status:</strong>
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+            </div>
+
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                <div class="alert alert-info">
+                    This category contains @Model.Products.Count product(s).
+                    It will be deactivated instead of permanently deleted.
+                </div>
+            }
+
+            <form asp-controller="Categories"
+                  asp-action="DeleteConfirmed"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <button type="submit" class="confirm-delete-btn">
+                        <i class="bi bi-trash"></i>
+                        Confirm
+                    </button>
+
+                    <a asp-controller="Categories"
+                       asp-action="Manage"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

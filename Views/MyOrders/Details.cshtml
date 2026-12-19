@@ -1,0 +1,464 @@
+﻿@model TechZone.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+
+    var statusClass = Model.OrderStatus switch
+    {
+        "Pending" => "status-pending",
+        "Processing" => "status-processing",
+        "Shipped" => "status-shipped",
+        "Delivered" => "status-delivered",
+        "Cancelled" => "status-cancelled",
+        _ => "status-pending"
+    };
+
+    var orderItems = Model.OrderItems?.ToList()
+                     ?? new List<TechZone.Models.OrderItem>();
+}
+
+<style>
+    .order-details-page {
+        min-height: 90vh;
+        padding: 40px 0 60px;
+        background: linear-gradient(135deg, #f0fdfa, #f8fafc, #eef2ff);
+    }
+
+    .details-hero {
+        padding: 35px;
+        border-radius: 22px;
+        color: white;
+        background: linear-gradient(120deg, rgba(15,23,42,.96), rgba(13,148,136,.93)), url('/images/backgrounds/electronics-bg.jpg') center/cover;
+        box-shadow: 0 10px 28px rgba(15,23,42,.12);
+        margin-bottom: 25px;
+    }
+
+        .details-hero h1 {
+            font-weight: 800;
+            font-size: clamp(26px, 4vw, 36px);
+        }
+
+    .status-pill {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-processing {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-shipped {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .status-delivered {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-cancelled {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .details-panel {
+        background: white;
+        border-radius: 19px;
+        padding: 25px;
+        box-shadow: 0 5px 22px rgba(15,23,42,.06);
+        border: 1px solid #e2e8f0;
+        height: 100%;
+    }
+
+    .panel-heading {
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 19px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .product-row {
+        padding: 15px 0;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+    .product-image {
+        width: 75px;
+        height: 75px;
+        object-fit: contain;
+        background: #f8fafc;
+        border-radius: 13px;
+        padding: 7px;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    .product-placeholder {
+        width: 75px;
+        height: 75px;
+        background: #f1f5f9;
+        color: #64748b;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        flex-shrink: 0;
+    }
+
+    .product-name {
+        color: #0f172a;
+        font-weight: 750;
+    }
+
+    .info-label {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: #1e293b;
+        font-weight: 700;
+        margin-bottom: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .summary-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 13px;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+        .summary-line strong {
+            color: #1e293b;
+        }
+
+    .grand-total {
+        border-top: 1px solid #e2e8f0;
+        padding-top: 17px;
+        margin-top: 17px;
+    }
+
+        .grand-total strong {
+            color: #0f766e;
+            font-size: 21px;
+        }
+
+    .address-box {
+        background: #f8fafc;
+        padding: 18px;
+        border-radius: 13px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .help-box {
+        background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+        border: 1px solid #ccfbf1;
+        border-radius: 14px;
+        padding: 18px;
+    }
+
+    .back-btn {
+        border-radius: 30px;
+        padding: 10px 20px;
+        font-weight: 650;
+    }
+
+    @@media (max-width: 768px) {
+        .details-hero {
+            padding: 25px 20px;
+        }
+
+        .details-panel {
+            padding: 19px;
+        }
+
+        .product-image,
+        .product-placeholder {
+            width: 62px;
+            height: 62px;
+        }
+    }
+</style>
+
+<div class="order-details-page">
+    <div class="container">
+
+        <!-- Order Header -->
+        <div class="details-hero">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h1>
+                        <i class="bi bi-receipt me-2"></i>
+                        Order Details
+                    </h1>
+
+                    <p class="mb-1 opacity-75">
+                        Thank you for shopping with TechZone!
+                    </p>
+
+                    <div class="mt-3">
+                        <span class="small opacity-75">Order Number:</span>
+                        <strong class="ms-1">@Model.OrderNumber</strong>
+                    </div>
+                </div>
+
+                <div class="text-md-end">
+                    <span class="status-pill @statusClass">
+                        @Model.OrderStatus
+                    </span>
+
+                    <div class="small mt-2 opacity-75">
+                        <i class="bi bi-calendar3 me-1"></i>
+                        @Model.OrderDate.ToString("dd MMM yyyy")
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Left Column -->
+            <div class="col-lg-8">
+
+                <!-- Products -->
+                <div class="details-panel mb-4">
+
+                    <h4 class="panel-heading">
+                        <i class="bi bi-box-seam text-success me-2"></i>
+                        Products in Your Order
+                    </h4>
+
+                    @if (orderItems.Any())
+                    {
+                        @foreach (var item in orderItems)
+                        {
+                            <div class="product-row">
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                                    @if (!string.IsNullOrWhiteSpace(item.ProductImage))
+                                    {
+                                        <img src="@item.ProductImage"
+                                             alt="@item.ProductName"
+                                             class="product-image" />
+                                    }
+                                    else
+                                    {
+                                        <div class="product-placeholder">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    }
+
+                                    <div class="flex-grow-1">
+                                        <div class="product-name">
+                                            @item.ProductName
+                                        </div>
+
+                                        <div class="text-muted small mt-1">
+                                            Quantity: @item.Quantity
+                                        </div>
+
+                                        <div class="text-muted small">
+                                            Unit Price: Rs. @item.UnitPrice.ToString("N2")
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <div class="small text-muted">Total</div>
+                                        <strong class="text-success">
+                                            Rs. @item.LineTotal.ToString("N2")
+                                        </strong>
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">No product information available.</p>
+                    }
+
+                </div>
+
+                <!-- Delivery Address -->
+                <div class="details-panel">
+
+                    <h4 class="panel-heading">
+                        <i class="bi bi-geo-alt-fill text-success me-2"></i>
+                        Delivery Address
+                    </h4>
+
+                    @if (Model.Address != null)
+                    {
+                        <div class="address-box">
+                            <h6 class="fw-bold mb-3">
+                                <i class="bi bi-person-circle text-success me-2"></i>
+                                @Model.Address.FullName
+                            </h6>
+
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-telephone me-2"></i>
+                                @Model.Address.PhoneNumber
+                            </p>
+
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-house me-2"></i>
+                                @Model.Address.StreetAddress
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-geo me-2"></i>
+                                @Model.Address.City,
+                                @Model.Address.State,
+                                @Model.Address.PostalCode,
+                                @Model.Address.Country
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">
+                            Delivery address is unavailable.
+                        </p>
+                    }
+
+                </div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-4">
+
+                <!-- Order Information -->
+                <div class="details-panel mb-4">
+
+                    <h4 class="panel-heading">
+                        <i class="bi bi-info-circle text-success me-2"></i>
+                        Order Information
+                    </h4>
+
+                    <div class="info-label">Order Number</div>
+                    <div class="info-value">@Model.OrderNumber</div>
+
+                    <div class="info-label">Order Date</div>
+                    <div class="info-value">
+                        @Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                    </div>
+
+                    <div class="info-label">Order Status</div>
+                    <div class="info-value">
+                        <span class="status-pill @statusClass">
+                            @Model.OrderStatus
+                        </span>
+                    </div>
+
+                    <div class="info-label">Payment Method</div>
+                    <div class="info-value">
+                        @(Model.Payment?.PaymentMethod ?? "Cash on Delivery")
+                    </div>
+
+                    <div class="info-label">Payment Status</div>
+                    <div class="info-value">
+                        @(Model.Payment?.PaymentStatus ?? Model.PaymentStatus)
+                    </div>
+
+                    @if (Model.DeliveredAt.HasValue)
+                    {
+                        <div class="info-label">Delivered On</div>
+                        <div class="info-value mb-0">
+                            @Model.DeliveredAt.Value.ToString("dd MMM yyyy")
+                        </div>
+                    }
+
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="details-panel mb-4">
+
+                    <h4 class="panel-heading">
+                        <i class="bi bi-wallet2 text-success me-2"></i>
+                        Payment Summary
+                    </h4>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong>Rs. @Model.SubTotal.ToString("N2")</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Shipping</span>
+                        <strong>Rs. @Model.ShippingCost.ToString("N2")</strong>
+                    </div>
+
+                    <div class="grand-total d-flex justify-content-between align-items-center gap-2">
+                        <strong>Grand Total</strong>
+                        <strong>Rs. @Model.TotalAmount.ToString("N2")</strong>
+                    </div>
+
+                </div>
+
+                <!-- Help -->
+                <div class="details-panel">
+
+                    <div class="help-box">
+                        <h5 class="fw-bold mb-2">
+                            <i class="bi bi-headset text-success me-2"></i>
+                            Need Help?
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            If you have any questions about your order,
+                            please contact the TechZone support team.
+                        </p>
+                    </div>
+
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="btn btn-success w-100 rounded-pill mt-3">
+                        <i class="bi bi-cart-plus me-1"></i>
+                        Continue Shopping
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-4">
+            <a asp-controller="MyOrders"
+               asp-action="Index"
+               class="btn btn-outline-secondary back-btn">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to My Orders
+            </a>
+        </div>
+
+    </div>
+</div>

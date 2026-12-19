@@ -1,0 +1,420 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using TechZone.Data
+@inject ApplicationDbContext Context
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var categories = await Context.Categories
+        .Where(c => c.IsActive)
+        .OrderBy(c => c.Name)
+        .ToListAsync();
+}
+
+<style>
+    .tz-hero {
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        padding: 70px 6%;
+        color: white;
+        background: linear-gradient(90deg, rgba(5,20,38,.96), rgba(5,35,55,.76), rgba(5,35,55,.25)), url('https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1800&q=90');
+        background-size: cover;
+        background-position: center;
+        border-radius: 0 0 30px 30px;
+    }
+
+    .tz-hero-content {
+        max-width: 650px;
+    }
+
+    .tz-tag {
+        display: inline-block;
+        padding: 9px 18px;
+        background: rgba(22,166,161,.2);
+        border: 1px solid #52d9d0;
+        border-radius: 30px;
+        color: #78eee4;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .tz-hero h1 {
+        color: white;
+        font-size: clamp(38px,6vw,65px);
+        font-weight: 800;
+        line-height: 1.12;
+        margin: 25px 0;
+    }
+
+        .tz-hero h1 span {
+            color: #52ded3;
+        }
+
+    .tz-hero p {
+        color: #e1edf3;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .tz-primary-btn {
+        display: inline-block;
+        background: #16a6a1;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 18px;
+        transition: .3s;
+    }
+
+        .tz-primary-btn:hover {
+            background: white;
+            color: #10243a;
+            transform: translateY(-3px);
+        }
+
+    .tz-section {
+        padding: 65px 0;
+    }
+
+    .tz-section-title {
+        color: #10243a;
+        font-weight: 800;
+    }
+
+    .tz-section-subtitle {
+        color: #718096;
+    }
+
+    .tz-category-link {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .tz-category-card {
+        height: 100%;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px rgba(16,36,58,.08);
+        transition: .3s;
+    }
+
+    .tz-category-link:hover .tz-category-card {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(16,36,58,.16);
+    }
+
+    .tz-category-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .tz-category-no-image {
+        width: 100%;
+        height: 190px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: #eaf1f5;
+        color: #718096;
+    }
+
+        .tz-category-no-image i {
+            font-size: 40px;
+        }
+
+        .tz-category-no-image span {
+            font-size: 13px;
+        }
+
+    .tz-category-info {
+        padding: 20px;
+        text-align: center;
+    }
+
+        .tz-category-info h5 {
+            color: #10243a;
+            font-weight: 750;
+        }
+
+        .tz-category-info p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+    .tz-category-shop {
+        display: inline-block;
+        color: #16a6a1;
+        font-weight: 700;
+        margin-top: 12px;
+    }
+
+    .tz-feature {
+        height: 100%;
+        padding: 28px;
+        background: white;
+        border-radius: 17px;
+        box-shadow: 0 5px 20px rgba(16,36,58,.07);
+        transition: .3s;
+    }
+
+        .tz-feature:hover {
+            transform: translateY(-5px);
+        }
+
+    .tz-feature-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .tz-feature h5 {
+        color: #10243a;
+        font-weight: 750;
+    }
+
+    .tz-feature p {
+        color: #718096;
+        margin-bottom: 0;
+    }
+
+    .tz-banner {
+        padding: 55px 25px;
+        border-radius: 22px;
+        text-align: center;
+        color: white;
+        background: linear-gradient(110deg,rgba(16,36,58,.94),rgba(18,107,131,.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=85');
+        background-size: cover;
+        background-position: center;
+    }
+
+        .tz-banner h2 {
+            color: white;
+            font-weight: 800;
+        }
+
+        .tz-banner p {
+            color: #e4f3f5;
+        }
+
+    .tz-outline-btn {
+        display: inline-block;
+        color: white;
+        border: 2px solid white;
+        padding: 12px 27px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 12px;
+        transition: .3s;
+    }
+
+        .tz-outline-btn:hover {
+            background: white;
+            color: #126b83;
+        }
+
+    @@media (max-width: 768px) {
+        .tz-hero {
+            min-height: 480px;
+            padding: 55px 20px;
+            background-position: center;
+        }
+
+            .tz-hero h1 {
+                font-size: 38px;
+            }
+
+        .tz-category-card img,
+        .tz-category-no-image {
+            height: 145px;
+        }
+
+        .tz-category-info {
+            padding: 14px 8px;
+        }
+    }
+</style>
+
+<!-- HERO BANNER -->
+<section class="tz-hero">
+    <div class="container">
+        <div class="tz-hero-content">
+
+            <span class="tz-tag">WELCOME TO TECHZONE</span>
+
+            <h1>
+                Discover The Future Of
+                <span>Technology.</span>
+            </h1>
+
+            <p>
+                Explore premium smartphones, laptops, headphones
+                and smart gadgets. Find your favourite technology
+                and upgrade your everyday experience.
+            </p>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="tz-primary-btn">
+                Shop Now →
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- DYNAMIC CLICKABLE CATEGORIES -->
+<section class="tz-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="tz-section-title">Explore Our Categories</h2>
+            <p class="tz-section-subtitle">
+                Find the perfect technology for your lifestyle.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            @if (categories.Any())
+            {
+                @foreach (var category in categories)
+                {
+                    <div class="col-6 col-md-3">
+
+                        <a asp-controller="Products"
+                           asp-action="Index"
+                           asp-route-categoryId="@category.Id"
+                           class="tz-category-link">
+
+                            <div class="tz-category-card">
+
+                                @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                                {
+                                    <img src="@Url.Content(category.ImageUrl)"
+                                         alt="@category.Name"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="tz-category-no-image">
+                                        <i class="bi bi-image"></i>
+                                        <span>No Image Available</span>
+                                    </div>
+                                }
+
+                                <div class="tz-category-info">
+
+                                    <h5>@category.Name</h5>
+
+                                    <p>
+                                        @(string.IsNullOrWhiteSpace(category.Description)
+                                            ? "Explore our latest products."
+                                            : category.Description)
+                                    </p>
+
+                                    <span class="tz-category-shop">
+                                        Explore Products →
+                                    </span>
+
+                                </div>
+                            </div>
+
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+                    <p class="text-muted">
+                        No active categories available.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="tz-section pt-0">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="tz-section-title">Why Choose TechZone?</h2>
+            <p class="tz-section-subtitle">
+                Quality products and convenient online shopping.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="tz-feature">
+                    <div class="tz-feature-icon">🚚</div>
+                    <h5>Fast Delivery</h5>
+                    <p>
+                        Get your favourite electronics delivered
+                        conveniently to your doorstep.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tz-feature">
+                    <div class="tz-feature-icon">🔐</div>
+                    <h5>Secure Shopping</h5>
+                    <p>
+                        Secure customer accounts and a
+                        convenient shopping experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tz-feature">
+                    <div class="tz-feature-icon">💳</div>
+                    <h5>Cash On Delivery</h5>
+                    <p>
+                        Choose the available cash-on-delivery
+                        option for your orders.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FINAL BANNER -->
+<section class="container pb-5">
+    <div class="tz-banner">
+
+        <h2>Find Your Next Favourite Gadget!</h2>
+
+        <p>
+            Join TechZone and discover exciting electronics
+            for work, entertainment and everyday life.
+        </p>
+
+        <a asp-controller="Account"
+           asp-action="Register"
+           class="tz-outline-btn">
+            Create Your Account →
+        </a>
+
+    </div>
+</section>

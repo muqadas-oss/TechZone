@@ -1,0 +1,138 @@
+﻿@model TechZone.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .login-page {
+        min-height: 85vh;
+        padding: 55px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #071b33, #123f58, #087e83);
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 470px;
+        padding: 42px;
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 20px 55px rgba(0,0,0,.25);
+    }
+
+    .login-icon {
+        font-size: 52px;
+    }
+
+    .login-heading {
+        color: #123f58;
+        font-weight: 800;
+    }
+
+    .login-card .form-control {
+        padding: 13px;
+        border-radius: 10px;
+        border: 1px solid #dce3eb;
+    }
+
+        .login-card .form-control:focus {
+            border-color: #087e83;
+            box-shadow: 0 0 0 3px rgba(8,126,131,.12);
+        }
+
+    .login-btn {
+        color: white;
+        background: linear-gradient(90deg, #087e83, #123f58);
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-weight: 700;
+    }
+
+        .login-btn:hover {
+            color: white;
+            opacity: .92;
+        }
+</style>
+
+<div class="login-page">
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <div class="login-icon">🔐</div>
+            <h2 class="login-heading mt-2">Welcome Back!</h2>
+            <p class="text-muted">
+                Login to your TechZone account.
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label fw-semibold"></label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Enter your email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label fw-semibold"></label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Enter your password" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe"
+                       class="form-check-input" />
+
+                <label asp-for="RememberMe"
+                       class="form-check-label">
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="btn login-btn w-100">
+                Login to TechZone
+            </button>
+
+            <p class="text-center mt-4 mb-0">
+                Don't have an account?
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="fw-bold text-decoration-none"
+                   style="color:#087e83;">
+                    Create Account
+                </a>
+            </p>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

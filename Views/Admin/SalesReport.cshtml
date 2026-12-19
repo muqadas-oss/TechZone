@@ -1,0 +1,233 @@
+﻿@model TechZone.ViewModels.SalesReportViewModel
+
+@{
+    ViewData["Title"] = "Sales Report";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Sales Reports</h2>
+            <p class="text-muted">
+                Monitor your store sales and business performance.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Revenue Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Revenue</p>
+                    <h3 class="fw-bold text-success">
+                        Rs. @Model.TotalRevenue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Today's Sales</p>
+                    <h3 class="fw-bold">
+                        Rs. @Model.TodayRevenue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Monthly Sales</p>
+                    <h3 class="fw-bold">
+                        Rs. @Model.MonthlyRevenue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Yearly Sales</p>
+                    <h3 class="fw-bold">
+                        Rs. @Model.YearlyRevenue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Order Statistics -->
+    <h4 class="fw-bold mb-3">Order Statistics</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Total Orders</p>
+                    <h3 class="fw-bold">@Model.TotalOrders</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Delivered Orders</p>
+                    <h3 class="fw-bold text-success">
+                        @Model.DeliveredOrders
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">Pending Orders</p>
+                    <h3 class="fw-bold text-warning">
+                        @Model.PendingOrders
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Daily Sales -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Last 7 Days Sales</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var sale in Model.DailySales)
+                        {
+                            <tr>
+                                <td>@sale.Date.ToString("dd MMM yyyy")</td>
+                                <td class="fw-semibold text-success">
+                                    Rs. @sale.Revenue.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Monthly Sales -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">Monthly Sales - @DateTime.Now.Year</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Month</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var sale in Model.MonthlySales)
+                        {
+                            <tr>
+                                <td>@sale.Month</td>
+                                <td class="fw-semibold text-success">
+                                    Rs. @sale.Revenue.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Best Selling Products -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                Top 10 Best-Selling Products
+            </h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Units Sold</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.BestSellingProducts.Any())
+                        {
+                            var count = 1;
+
+                            @foreach (var product in Model.BestSellingProducts)
+                            {
+                                <tr>
+                                    <td>@count</td>
+                                    <td class="fw-semibold">
+                                        @product.ProductName
+                                    </td>
+                                    <td>@product.TotalQuantity</td>
+                                    <td class="text-success fw-semibold">
+                                        Rs. @product.TotalRevenue.ToString("N2")
+                                    </td>
+                                </tr>
+
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4"
+                                    class="text-center text-muted py-4">
+                                    No paid product sales available yet.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

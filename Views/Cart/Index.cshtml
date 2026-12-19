@@ -1,0 +1,407 @@
+﻿@model TechZone.Models.Cart
+
+@{
+    ViewData["Title"] = "My Shopping Cart";
+    decimal subtotal = Model?.CartItems?.Sum(i => i.UnitPrice * i.Quantity) ?? 0;
+    int totalItems = Model?.CartItems?.Sum(i => i.Quantity) ?? 0;
+}
+
+<style>
+    .cart-page {
+        background: linear-gradient(135deg, #f1f5f9, #e0f2fe);
+        min-height: 85vh;
+        padding: 55px 0;
+    }
+
+    .cart-hero {
+        background: linear-gradient(120deg, #0f172a, #164e63);
+        color: white;
+        padding: 35px;
+        border-radius: 22px;
+        margin-bottom: 30px;
+        box-shadow: 0 12px 30px rgba(15,23,42,.15);
+    }
+
+        .cart-hero h1 {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+    .cart-count {
+        background: rgba(255,255,255,.15);
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 14px;
+        padding: 15px 22px;
+        text-align: center;
+    }
+
+    .cart-card, .summary-card {
+        background: white;
+        border: 0;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15,23,42,.07);
+        overflow: hidden;
+    }
+
+    .cart-item {
+        padding: 24px;
+        border-bottom: 1px solid #edf2f7;
+        transition: background .2s;
+    }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: #f8fafc;
+        }
+
+    .cart-product-img {
+        width: 115px;
+        height: 115px;
+        object-fit: contain;
+        background: #f1f5f9;
+        border-radius: 16px;
+        padding: 10px;
+    }
+
+    .cart-product-name {
+        color: #172554;
+        font-weight: 800;
+        font-size: 17px;
+    }
+
+    .price-text {
+        color: #0d9488;
+        font-weight: 800;
+    }
+
+    .quantity-input {
+        max-width: 85px;
+        border-radius: 9px;
+        text-align: center;
+    }
+
+    .summary-card {
+        padding: 27px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .summary-title {
+        color: #172554;
+        font-weight: 800;
+    }
+
+    .summary-total {
+        background: #f0fdfa;
+        border: 1px solid #ccfbf1;
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .checkout-btn {
+        background: linear-gradient(120deg, #0d9488, #0f766e);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 15px;
+        font-weight: 800;
+        width: 100%;
+        transition: .2s;
+    }
+
+        .checkout-btn:hover {
+            background: #115e59;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .empty-cart {
+        background: white;
+        border-radius: 22px;
+        padding: 75px 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(15,23,42,.06);
+    }
+
+    .empty-icon {
+        width: 105px;
+        height: 105px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        border-radius: 50%;
+        background: #ccfbf1;
+        color: #0f766e;
+        font-size: 48px;
+    }
+
+    .section-label {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    @@media (max-width: 767px) {
+        .cart-hero {
+            padding: 25px;
+        }
+
+        .cart-item {
+            padding: 18px;
+        }
+
+        .cart-product-img {
+            width: 85px;
+            height: 85px;
+        }
+
+        .summary-card {
+            position: static;
+        }
+    }
+</style>
+
+<div class="cart-page">
+    <div class="container">
+
+        <div class="cart-hero">
+            <div class="row align-items-center g-3">
+                <div class="col-md-8">
+                    <span class="section-label text-info">TechZone Shopping</span>
+                    <h1>My Shopping Cart</h1>
+                    <p class="mb-0 text-white-50">
+                        Review your selected electronics and continue to secure checkout.
+                    </p>
+                </div>
+
+                <div class="col-md-4 text-md-end">
+                    <div class="cart-count d-inline-block">
+                        <i class="bi bi-cart3 fs-3"></i>
+                        <div class="fw-bold fs-4">@totalItems</div>
+                        <small>Items in Cart</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <h4 class="fw-bold mb-0" style="color:#172554;">
+                <i class="bi bi-bag-check me-2"></i>Shopping Details
+            </h4>
+
+            <a asp-controller="Products" asp-action="Index"
+               class="btn btn-outline-dark rounded-pill px-4">
+                <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-3">
+                <i class="bi bi-check-circle me-2"></i>
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show rounded-3">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (Model == null || Model.CartItems == null || !Model.CartItems.Any())
+        {
+            <div class="empty-cart">
+                <div class="empty-icon">
+                    <i class="bi bi-cart-x"></i>
+                </div>
+
+                <h3 class="fw-bold mt-4" style="color:#172554;">
+                    Your Cart is Empty
+                </h3>
+
+                <p class="text-muted">
+                    You haven't added any products to your cart yet.
+                    Explore our latest electronics collection.
+                </p>
+
+                <a asp-controller="Products" asp-action="Index"
+                   class="btn btn-success rounded-pill px-5 py-3 mt-3 fw-bold">
+                    <i class="bi bi-shop me-2"></i>Explore Products
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+                    <div class="cart-card">
+
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <div class="cart-item">
+                                <div class="row align-items-center g-3">
+
+                                    <div class="col-4 col-md-2">
+                                        @if (!string.IsNullOrWhiteSpace(item.Product?.ImageUrl))
+                                        {
+                                            <img src="@item.Product.ImageUrl"
+                                                 class="cart-product-img"
+                                                 alt="@item.Product.Name" />
+                                        }
+                                        else
+                                        {
+                                            <div class="cart-product-img d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-image fs-1 text-secondary"></i>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="col-8 col-md-4">
+                                        <h6 class="cart-product-name mb-1">
+                                            @item.Product?.Name
+                                        </h6>
+
+                                        <small class="text-muted">
+                                            @item.Product?.Brand
+                                        </small>
+
+                                        <div class="price-text mt-2">
+                                            Rs. @item.UnitPrice.ToString("N2")
+                                        </div>
+                                    </div>
+
+                                    <div class="col-7 col-md-3">
+                                        <label class="small text-muted fw-bold mb-2">
+                                            Quantity
+                                        </label>
+
+                                        <form asp-action="UpdateQuantity"
+                                              method="post"
+                                              class="d-flex gap-2 align-items-center">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <input type="number"
+                                                   name="quantity"
+                                                   value="@item.Quantity"
+                                                   min="1"
+                                                   max="@(item.Product?.StockQuantity ?? 0)"
+                                                   class="form-control quantity-input"
+                                                   required
+                                            @(item.Product == null || item.Product.StockQuantity <= 0 ? "disabled" : "") />
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-success btn-sm"
+                                                    title="Update Quantity"
+                                                @(item.Product == null || item.Product.StockQuantity <= 0 ? "disabled" : "")>
+                                                <i class="bi bi-arrow-repeat"></i>
+                                            </button>
+                                        </form>
+
+                                        <small class="text-muted d-block mt-2">
+                                            Available Stock:
+                                            <strong>@(item.Product?.StockQuantity ?? 0)</strong>
+                                        </small>
+                                    </div>
+
+                                    <div class="col-5 col-md-3 text-end">
+                                        <small class="text-muted d-block mb-1">
+                                            Item Total
+                                        </small>
+
+                                        <div class="price-text mb-3">
+                                            Rs. @((item.UnitPrice * item.Quantity).ToString("N2"))
+                                        </div>
+
+                                        <form asp-action="Remove" method="post">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                                    onclick="return confirm('Remove this product from your cart?');">
+                                                <i class="bi bi-trash me-1"></i>Remove
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="summary-card">
+
+                        <h4 class="summary-title mb-4">
+                            <i class="bi bi-receipt me-2"></i>Order Summary
+                        </h4>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Total Items</span>
+                            <strong>@totalItems</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Subtotal</span>
+                            <strong>Rs. @subtotal.ToString("N2")</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Shipping</span>
+                            <strong class="text-success">FREE</strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="summary-total mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong style="color:#172554;">Total Amount</strong>
+                                <h5 class="price-text mb-0">
+                                    Rs. @subtotal.ToString("N2")
+                                </h5>
+                            </div>
+                        </div>
+
+                        <a asp-controller="Checkout"
+                           asp-action="Index"
+                           class="checkout-btn d-block text-center text-decoration-none">
+                            Proceed to Checkout
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <div class="mt-4 text-center">
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-shield-lock text-success me-1"></i>
+                                Secure Checkout Experience
+                            </p>
+                            <p class="text-muted small mb-0">
+                                <i class="bi bi-truck me-1"></i>
+                                Free Shipping
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>

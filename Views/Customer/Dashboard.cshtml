@@ -1,0 +1,298 @@
+﻿@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<style>
+    .customer-dashboard {
+        background: #f3f6fb;
+        min-height: 100vh;
+        padding: 40px 0;
+    }
+
+    /* Welcome Banner with Background Image */
+    .dashboard-hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(100deg, rgba(10, 27, 49, .94), rgba(0, 112, 125, .78)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=85');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 65px 45px;
+        border-radius: 20px;
+        margin-bottom: 35px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.13);
+    }
+
+        .dashboard-hero h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-hero p {
+            color: #e0f2f5;
+            font-size: 16px;
+            margin: 0;
+        }
+
+    .hero-label {
+        display: inline-block;
+        background: rgba(255,255,255,.15);
+        padding: 7px 15px;
+        border-radius: 30px;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    /* Statistics */
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(0,0,0,.06);
+        border: 1px solid #edf0f4;
+        transition: .3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.10);
+        }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #10243a;
+        margin-bottom: 5px;
+    }
+
+    .stat-card p {
+        color: #718096;
+        margin: 0;
+    }
+
+    .section-heading {
+        color: #10243a;
+        font-weight: 800;
+        margin: 35px 0 20px;
+    }
+
+    /* Action Cards */
+    .action-card {
+        display: block;
+        text-decoration: none;
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        height: 100%;
+        border: 1px solid #edf0f4;
+        box-shadow: 0 5px 18px rgba(0,0,0,.05);
+        transition: .3s;
+        color: #10243a;
+    }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            color: #087e8b;
+            box-shadow: 0 10px 25px rgba(0,0,0,.10);
+        }
+
+        .action-card i {
+            font-size: 30px;
+            color: #087e8b;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .action-card h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            color: #718096;
+            font-size: 14px;
+            margin: 0;
+        }
+
+    .dashboard-bottom {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        margin-top: 30px;
+        border: 1px solid #edf0f4;
+    }
+
+    @@media(max-width: 576px) {
+        .dashboard-hero {
+            padding: 35px 25px;
+        }
+
+            .dashboard-hero h2 {
+                font-size: 26px;
+            }
+    }
+</style>
+
+<div class="customer-dashboard">
+    <div class="container">
+
+        <!-- Welcome Banner -->
+        <div class="dashboard-hero">
+            <span class="hero-label">
+                TECHZONE CUSTOMER PORTAL
+            </span>
+
+            <h2>
+                Welcome, @ViewBag.CustomerName!
+            </h2>
+
+            <p>
+                Welcome to TechZone. Manage your profile,
+                shopping cart and orders from one place.
+            </p>
+        </div>
+
+        <!-- Shopping Statistics -->
+        <h4 class="section-heading">Your Shopping Overview</h4>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"
+                         style="background:#e5f1ff;color:#2474c6;">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+                    <h3>@ViewBag.TotalOrders</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"
+                         style="background:#fff3dc;color:#d99116;">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <h3>@ViewBag.PendingOrders</h3>
+                    <p>Pending Orders</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"
+                         style="background:#e1f7ec;color:#159957;">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h3>@ViewBag.DeliveredOrders</h3>
+                    <p>Delivered Orders</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"
+                         style="background:#f1e8ff;color:#8250c4;">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+                    <h3>@ViewBag.CartItems</h3>
+                    <p>Cart Items</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Management -->
+        <h4 class="section-heading">Quick Management</h4>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="Profile"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-person-circle"></i>
+                    <h5>My Profile</h5>
+                    <p>View and manage your personal information.</p>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-shop"></i>
+                    <h5>Browse Products</h5>
+                    <p>Explore the latest electronics and gadgets.</p>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-cart3"></i>
+                    <h5>Shopping Cart</h5>
+                    <p>View and manage your selected products.</p>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="MyOrders"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-box-seam"></i>
+                    <h5>My Orders</h5>
+                    <p>Track your orders and check their status.</p>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="Checkout"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-credit-card"></i>
+                    <h5>Checkout</h5>
+                    <p>Continue to checkout your shopping cart.</p>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="action-card">
+                    <i class="bi bi-house-door"></i>
+                    <h5>Back to Home</h5>
+                    <p>Return to the TechZone home page.</p>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Bottom Message -->
+        <div class="dashboard-bottom">
+            <h5 class="fw-bold">
+                Thank you for choosing TechZone!
+            </h5>
+            <p class="text-muted mb-0">
+                Enjoy shopping with us. Explore our products
+                and manage your orders easily.
+            </p>
+        </div>
+
+    </div>
+</div>

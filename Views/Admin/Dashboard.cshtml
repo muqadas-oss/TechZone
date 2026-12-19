@@ -1,0 +1,696 @@
+﻿@model TechZone.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .admin-dashboard {
+        min-height: 100vh;
+        padding: 35px 0 60px;
+        background: #f3f6fb;
+        font-family: Arial, sans-serif;
+    }
+
+    .dashboard-container {
+        max-width: 1400px;
+        margin: auto;
+        padding: 0 22px;
+    }
+
+    .dashboard-hero {
+        position: relative;
+        padding: 45px;
+        border-radius: 20px;
+        color: white;
+        overflow: hidden;
+        margin-bottom: 30px;
+        background: linear-gradient(110deg, rgba(7, 25, 49, .96), rgba(8, 91, 119, .82)), url('/images/admin-dashboard.jpg') center/cover;
+        box-shadow: 0 10px 30px rgba(15, 40, 70, .12);
+    }
+
+        .dashboard-hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-hero p {
+            color: #dceaf4;
+            font-size: 15px;
+            margin: 0;
+        }
+
+    .dashboard-label {
+        display: inline-block;
+        background: rgba(255,255,255,.15);
+        padding: 7px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-section {
+        margin-top: 35px;
+    }
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+        .section-heading h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #172b46;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #8491a3;
+            margin: 0;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 22px;
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e8edf4;
+        box-shadow: 0 5px 18px rgba(20,40,70,.04);
+        transition: .25s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(20,40,70,.09);
+        }
+
+    .stat-icon {
+        width: 49px;
+        height: 49px;
+        min-width: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        font-size: 22px;
+    }
+
+    .stat-info h6 {
+        color: #8491a3;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .stat-info h2 {
+        color: #172b46;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .blue {
+        background: #e7f1ff;
+        color: #2876c7;
+    }
+
+    .purple {
+        background: #f0eaff;
+        color: #8055c7;
+    }
+
+    .pink {
+        background: #ffeaf1;
+        color: #d45483;
+    }
+
+    .orange {
+        background: #fff1df;
+        color: #d68a20;
+    }
+
+    .yellow {
+        background: #fff7df;
+        color: #c49a18;
+    }
+
+    .green {
+        background: #e4f8ee;
+        color: #15945b;
+    }
+
+    .red {
+        background: #ffe9e9;
+        color: #d34b4b;
+    }
+
+    .teal {
+        background: #e1f6f5;
+        color: #15958e;
+    }
+
+    .management-section {
+        padding: 28px;
+        background: white;
+        border: 1px solid #e8edf4;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px rgba(20,40,70,.04);
+    }
+
+    .management-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .management-link {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 90px;
+        padding: 18px;
+        background: #f9fbfd;
+        border: 1px solid #e9eef4;
+        border-radius: 13px;
+        text-decoration: none !important;
+        transition: .25s;
+    }
+
+        .management-link:hover {
+            background: white;
+            border-color: #1685b5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15,90,130,.10);
+        }
+
+    .management-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 13px;
+        font-size: 23px;
+        font-weight: bold;
+    }
+
+    .management-content {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+    }
+
+        .management-content strong {
+            color: #20334c;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .management-content small {
+            color: #8996a8;
+            font-size: 12px;
+        }
+
+    .management-arrow {
+        color: #9aa8b8;
+        font-size: 25px;
+        transition: .2s;
+    }
+
+    .management-link:hover .management-arrow {
+        color: #1685b5;
+        transform: translateX(4px);
+    }
+
+    .recent-orders-card {
+        background: white;
+        border: 1px solid #e8edf4;
+        border-radius: 17px;
+        padding: 22px;
+        box-shadow: 0 5px 20px rgba(20,40,70,.04);
+        overflow-x: auto;
+    }
+
+    .recent-orders-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: collapse;
+    }
+
+        .recent-orders-table th {
+            padding: 15px;
+            background: #f3f6fa;
+            color: #53657b;
+            font-size: 12px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .recent-orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #edf1f5;
+            color: #34445a;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .recent-orders-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+    .recent-product {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 9px;
+    }
+
+        .recent-product:last-child {
+            margin-bottom: 0;
+        }
+
+        .recent-product img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            padding: 3px;
+            background: white;
+            border: 1px solid #e6edf5;
+            border-radius: 8px;
+        }
+
+        .recent-product strong {
+            display: block;
+            font-size: 12px;
+            color: #20334c;
+        }
+
+        .recent-product small {
+            font-size: 11px;
+            color: #8996a8;
+        }
+
+    .order-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff4d9;
+        color: #a36a00;
+    }
+
+    .status-processing {
+        background: #e5f0ff;
+        color: #1764ae;
+    }
+
+    .status-shipped {
+        background: #eee8ff;
+        color: #6841b5;
+    }
+
+    .status-delivered {
+        background: #e1f7eb;
+        color: #16834b;
+    }
+
+    .status-cancelled {
+        background: #ffe8e8;
+        color: #c03939;
+    }
+
+    .view-order-btn {
+        display: inline-block;
+        padding: 8px 13px;
+        background: #1264a3;
+        color: white;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .view-order-btn:hover {
+            background: #0b426f;
+            color: white;
+        }
+
+    .empty-orders {
+        padding: 35px;
+        text-align: center;
+        color: #8996a8;
+    }
+
+    @@media(max-width: 992px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media(max-width: 600px) {
+        .dashboard-container {
+            padding: 0 14px;
+        }
+
+        .dashboard-hero {
+            padding: 30px 22px;
+        }
+
+            .dashboard-hero h1 {
+                font-size: 25px;
+            }
+
+        .stats-grid,
+        .management-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .management-section {
+            padding: 17px;
+        }
+
+        .recent-orders-card {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+    <div class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <div class="dashboard-hero">
+            <span class="dashboard-label">TECHZONE ADMIN PANEL</span>
+            <h1>Welcome to Admin Dashboard</h1>
+            <p>Manage your products, orders, customers and inventory from one place.</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="dashboard-section">
+            <div class="section-heading">
+                <h3>Store Overview</h3>
+                <p>Check your store's current performance.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div class="stat-info">
+                        <h6>Total Products</h6>
+                        <h2>@Model.TotalProducts</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div class="stat-info">
+                        <h6>Total Categories</h6>
+                        <h2>@Model.TotalCategories</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">♙</div>
+                    <div class="stat-info">
+                        <h6>Total Customers</h6>
+                        <h2>@Model.TotalCustomers</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">🛒</div>
+                    <div class="stat-info">
+                        <h6>Total Orders</h6>
+                        <h2>@Model.TotalOrders</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">◷</div>
+                    <div class="stat-info">
+                        <h6>Pending Orders</h6>
+                        <h2>@Model.PendingOrders</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-info">
+                        <h6>Completed Orders</h6>
+                        <h2>@Model.CompletedOrders</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠</div>
+                    <div class="stat-info">
+                        <h6>Low Stock Products</h6>
+                        <h2>@Model.LowStockProducts</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon teal">$</div>
+                    <div class="stat-info">
+                        <h6>Total Revenue</h6>
+                        <h2>Rs. @Model.TotalRevenue.ToString("N0")</h2>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quick Management -->
+        <div class="dashboard-section">
+            <div class="management-section">
+
+                <div class="section-heading">
+                    <h3>Quick Management</h3>
+                    <p>Manage your TechZone store easily.</p>
+                </div>
+
+                <div class="management-grid">
+
+                    <a asp-controller="Products" asp-action="Index" class="management-link">
+                        <span class="management-icon blue">▣</span>
+                        <span class="management-content">
+                            <strong>Manage Products</strong>
+                            <small>View and update products</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Products" asp-action="Create" class="management-link">
+                        <span class="management-icon green">＋</span>
+                        <span class="management-content">
+                            <strong>Add New Product</strong>
+                            <small>Add products to your store</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Categories" asp-action="Index" class="management-link">
+                        <span class="management-icon purple">▤</span>
+                        <span class="management-content">
+                            <strong>Manage Categories</strong>
+                            <small>Organize product categories</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Categories" asp-action="Create" class="management-link">
+                        <span class="management-icon orange">＋</span>
+                        <span class="management-content">
+                            <strong>Add New Category</strong>
+                            <small>Create a new category</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Inventory" asp-action="Index" class="management-link">
+                        <span class="management-icon teal">▦</span>
+                        <span class="management-content">
+                            <strong>Manage Inventory</strong>
+                            <small>Monitor available stock</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Inventory" asp-action="Report" class="management-link">
+                        <span class="management-icon green">▤</span>
+                        <span class="management-content">
+                            <strong>Inventory Reports</strong>
+                            <small>View stock and inventory value reports</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Orders" asp-action="Index" class="management-link">
+                        <span class="management-icon orange">▣</span>
+                        <span class="management-content">
+                            <strong>Manage Orders</strong>
+                            <small>View and process customer orders</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Reviews" asp-action="Manage" class="management-link">
+                        <span class="management-icon yellow">☆</span>
+                        <span class="management-content">
+                            <strong>Manage Reviews</strong>
+                            <small>View customer feedback</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <!-- Sales Reports -->
+                    <a asp-controller="Admin"
+                       asp-action="SalesReport"
+                       class="management-link">
+                        <span class="management-icon green">↗</span>
+                        <span class="management-content">
+                            <strong>Sales Reports</strong>
+                            <small>View daily, monthly and yearly sales</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Index" class="management-link">
+                        <span class="management-icon pink">⌂</span>
+                        <span class="management-content">
+                            <strong>View Website</strong>
+                            <small>Visit your online store</small>
+                        </span>
+                        <span class="management-arrow">›</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="dashboard-section">
+
+            <div class="section-heading">
+                <h3>Recent Orders</h3>
+                <p>Latest customer orders and their details.</p>
+            </div>
+
+            <div class="recent-orders-card">
+
+                @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+                {
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                var statusClass = (order.Status ?? "").ToLowerInvariant();
+
+                                <tr>
+                                    <td>
+                                        <strong>@order.OrderNumber</strong>
+                                    </td>
+
+                                    <td>@order.CustomerName</td>
+
+                                    <td>
+                                        @if (order.Items != null && order.Items.Any())
+                                        {
+                                            foreach (var item in order.Items)
+                                            {
+                                                <div class="recent-product">
+                                                    @{
+                                                        var imagePath = string.IsNullOrWhiteSpace(item.ProductImage)
+                                                            ? Url.Content("~/images/no-image.png")
+                                                            : Url.Content(item.ProductImage);
+                                                    }
+
+                                                    <img src="@imagePath"
+                                                         alt="@item.ProductName" />
+
+                                                    <div>
+                                                        <strong>@item.ProductName</strong>
+                                                        <small>
+                                                            Qty: @item.Quantity |
+                                                            Rs. @item.UnitPrice.ToString("N0")
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span>No product details</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <strong>Rs. @order.TotalAmount.ToString("N0")</strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="order-status status-@statusClass">
+                                            @order.Status
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @order.OrderDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <a asp-controller="Orders"
+                                           asp-action="Details"
+                                           asp-route-id="@order.Id"
+                                           class="view-order-btn">
+                                            View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="empty-orders">
+                        <h5>No Recent Orders</h5>
+                        <p>Customer orders will appear here.</p>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,213 @@
+﻿@model IEnumerable<TechZone.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<style>
+    .categories-page {
+        background: #f1f5f9;
+        min-height: 75vh;
+        padding-bottom: 60px;
+    }
+
+    .categories-hero {
+        background: linear-gradient(120deg, rgba(15,23,42,.92), rgba(13,148,136,.82)), url('/images/backgrounds/electronics-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 85px 20px;
+        text-align: center;
+    }
+
+        .categories-hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .categories-hero p {
+            font-size: 17px;
+            color: #e2e8f0;
+        }
+
+    .categories-heading {
+        color: #0f172a;
+        font-weight: 800;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 17px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 7px 25px rgba(0,0,0,.07);
+        transition: .3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(0,0,0,.13);
+        }
+
+    .category-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        background: #e2e8f0;
+    }
+
+    .category-image-placeholder {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+        color: #0f766e;
+        font-size: 65px;
+    }
+
+    .category-card-body {
+        padding: 23px;
+    }
+
+        .category-card-body h4 {
+            font-weight: 750;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+    .category-description {
+        color: #64748b;
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .explore-btn {
+        display: inline-block;
+        background: #0d9488;
+        color: white;
+        text-decoration: none;
+        padding: 10px 19px;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .explore-btn:hover {
+            background: #0f766e;
+            color: white;
+        }
+
+    .empty-categories {
+        background: white;
+        padding: 55px 20px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    }
+
+    @@media (max-width: 576px) {
+        .categories-hero h1 {
+            font-size: 30px;
+        }
+
+        .category-image {
+            height: 190px;
+        }
+    }
+</style>
+
+<div class="categories-page">
+
+    <section class="categories-hero">
+        <div class="container">
+            <h1>
+                <i class="bi bi-grid"></i>
+                Explore Categories
+            </h1>
+
+            <p>
+                Discover quality electronics and the latest technology
+                products in one place.
+            </p>
+        </div>
+    </section>
+
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+            <h2 class="categories-heading">Shop By Category</h2>
+            <p class="text-muted">
+                Choose a category to explore available products.
+            </p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var category in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="category-card">
+
+                            @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                            {
+                                <img src="@category.ImageUrl"
+                                     alt="@category.Name"
+                                     class="category-image" />
+                            }
+                            else
+                            {
+                                <div class="category-image-placeholder">
+                                    <i class="bi bi-cpu"></i>
+                                </div>
+                            }
+
+                            <div class="category-card-body">
+
+                                <h4>@category.Name</h4>
+
+                                <p class="category-description">
+                                    @(string.IsNullOrWhiteSpace(category.Description)
+                                        ? "Explore our latest products in this category."
+                                        : category.Description)
+                                </p>
+
+                                <a asp-controller="Products"
+                                   asp-action="Index"
+                                   asp-route-categoryId="@category.Id"
+                                   class="explore-btn">
+                                    Explore Products
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-categories">
+
+                <i class="bi bi-grid display-1 text-secondary"></i>
+
+                <h3 class="mt-3 fw-bold">No Categories Available</h3>
+
+                <p class="text-muted">
+                    Categories will appear here once they are added.
+                </p>
+
+            </div>
+        }
+
+    </div>
+</div>

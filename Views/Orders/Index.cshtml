@@ -1,0 +1,451 @@
+﻿@model IEnumerable<TechZone.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "";
+}
+
+<style>
+    .orders-page {
+        min-height: 100vh;
+        padding: 35px 0 55px;
+        background: #f3f6fb;
+    }
+
+    .orders-header {
+        background: linear-gradient(110deg, #10243a, #087e8b);
+        color: white;
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.10);
+    }
+
+        .orders-header h1 {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .orders-header p {
+            margin-bottom: 0;
+            color: #dceef1;
+        }
+
+    .orders-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 7px 28px rgba(0,0,0,.05);
+        border: 1px solid #edf0f5;
+    }
+
+    .orders-heading {
+        color: #172554;
+        font-weight: 800;
+    }
+
+    .filter-select {
+        border-radius: 10px;
+        padding: 10px 14px;
+        border: 1px solid #dbe3ed;
+        min-width: 165px;
+    }
+
+    .orders-table {
+        min-width: 1050px;
+    }
+
+        .orders-table thead th {
+            background: #102b50;
+            color: white;
+            white-space: nowrap;
+            font-size: 12px;
+            padding: 15px;
+            border: none;
+        }
+
+        .orders-table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf0f5;
+            color: #334155;
+        }
+
+        .orders-table tbody tr:hover {
+            background: #f7fafc;
+        }
+
+    .order-number {
+        color: #087e8b;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .customer-name {
+        font-weight: 700;
+        color: #172554;
+    }
+
+    .order-product {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 230px;
+        margin-bottom: 12px;
+    }
+
+        .order-product:last-child {
+            margin-bottom: 0;
+        }
+
+        .order-product img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 4px;
+        }
+
+    .product-placeholder {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+        background: #f1f5f9;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+    }
+
+    .product-name {
+        color: #172554;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .product-info {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        border-radius: 20px;
+        padding: 7px 12px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #946200;
+    }
+
+    .status-processing {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-shipped {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .status-delivered {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .status-cancelled {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .view-btn {
+        display: inline-block;
+        background: #087e8b;
+        color: white;
+        border-radius: 8px;
+        padding: 8px 14px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+        .view-btn:hover {
+            background: #075e66;
+            color: white;
+        }
+
+    .empty-orders {
+        text-align: center;
+        padding: 55px 15px;
+    }
+
+        .empty-orders i {
+            font-size: 45px;
+            color: #087e8b;
+        }
+
+    @@media(max-width: 576px) {
+        .orders-header {
+            padding: 25px;
+        }
+
+            .orders-header h1 {
+                font-size: 24px;
+            }
+
+        .orders-card {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="orders-page">
+    <div class="container-fluid px-3 px-lg-4">
+
+        <!-- Header -->
+        <div class="orders-header">
+            <h1>
+                <i class="bi bi-receipt me-2"></i>
+                Order Management
+            </h1>
+
+            <p>
+                Monitor customer orders, products, payments and delivery status.
+            </p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="orders-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h4 class="orders-heading mb-1">
+                        All Customer Orders
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Review and manage every customer purchase.
+                    </p>
+                </div>
+
+                <form asp-action="Index"
+                      method="get"
+                      class="d-flex flex-wrap gap-2">
+
+                    <select name="status"
+                            class="form-select filter-select">
+
+                        <option value="">All Orders</option>
+
+                        @foreach (var status in new[]
+                        {
+                            "Pending",
+                            "Processing",
+                            "Shipped",
+                            "Delivered",
+                            "Cancelled"
+                        })
+                        {
+                            if (selectedStatus == status)
+                            {
+                                <option value="@status" selected>
+                                    @status
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@status">
+                                    @status
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-funnel me-1"></i>
+                        Filter
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                </form>
+            </div>
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="empty-orders">
+                    <i class="bi bi-inbox"></i>
+                    <h5 class="fw-bold mt-3">No Orders Found</h5>
+                    <p class="text-muted">
+                        Customer orders will appear here.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table orders-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Customer</th>
+                                <th>Product Details</th>
+                                <th>Order Date</th>
+                                <th>Total Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var order in Model)
+                            {
+                                var statusClass = order.OrderStatus switch
+                                {
+                                    "Pending" => "status-pending",
+                                    "Processing" => "status-processing",
+                                    "Shipped" => "status-shipped",
+                                    "Delivered" => "status-delivered",
+                                    "Cancelled" => "status-cancelled",
+                                    _ => "status-pending"
+                                };
+
+                                <tr>
+
+                                    <td>
+                                        <span class="order-number">
+                                            @order.OrderNumber
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="customer-name">
+                                            @(order.User?.FullName ?? "Unknown Customer")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @if (order.OrderItems != null &&
+                                             order.OrderItems.Any())
+                                        {
+                                            @foreach (var item in order.OrderItems)
+                                            {
+                                                var image = !string.IsNullOrWhiteSpace(item.ProductImage)
+                                                    ? item.ProductImage
+                                                    : item.Product?.ImageUrl;
+
+                                                <div class="order-product">
+
+                                                    @if (!string.IsNullOrWhiteSpace(image))
+                                                    {
+                                                        <img src="@Url.Content(image)"
+                                                             alt="@item.ProductName"
+                                                              />
+
+                                                        <div class="product-placeholder"
+                                                             style="display:none;">
+                                                            <i class="bi bi-image"></i>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="product-placeholder">
+                                                            <i class="bi bi-image"></i>
+                                                        </div>
+                                                    }
+
+                                                    <div>
+                                                        <div class="product-name">
+                                                            @item.ProductName
+                                                        </div>
+
+                                                        <div class="product-info">
+                                                            Quantity: @item.Quantity
+                                                        </div>
+
+                                                        <div class="product-info">
+                                                            Price: Rs. @item.UnitPrice.ToString("N0")
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                No product information
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @order.OrderDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <strong class="text-success">
+                                            Rs. @order.TotalAmount.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @(order.Payment?.PaymentMethod ?? "Cash on Delivery")
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge @statusClass">
+                                            @order.OrderStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a asp-action="Details"
+                                           asp-route-id="@order.Id"
+                                           class="view-btn">
+                                            <i class="bi bi-eye me-1"></i>
+                                            View Details
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

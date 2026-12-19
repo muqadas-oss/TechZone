@@ -1,0 +1,499 @@
+﻿@model IEnumerable<TechZone.Models.Product>
+
+@{
+    ViewData["Title"] = "Our Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var products = Model?.Where(p => p.IsActive).ToList()
+                   ?? new List<TechZone.Models.Product>();
+
+    var categories = ViewBag.Categories as List<TechZone.Models.Category>
+                     ?? new List<TechZone.Models.Category>();
+
+    var brands = ViewBag.Brands as List<string>
+                 ?? new List<string>();
+
+    string search = ViewBag.Search as string ?? "";
+    string brand = ViewBag.Brand as string ?? "";
+    string availability = ViewBag.Availability as string ?? "";
+    string sort = ViewBag.Sort as string ?? "";
+    string categoryName = ViewBag.CategoryName as string ?? "";
+    int? categoryId = ViewBag.CategoryId as int?;
+    decimal? minPrice = ViewBag.MinPrice as decimal?;
+    decimal? maxPrice = ViewBag.MaxPrice as decimal?;
+}
+
+<style>
+    .tz-products {
+        background: #f1f5f9;
+        min-height: 100vh;
+        padding: 45px 0;
+    }
+
+    .tz-heading {
+        background: linear-gradient(120deg, #0f172a, #0f766e);
+        color: white;
+        text-align: center;
+        padding: 45px 20px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+        .tz-heading h1 {
+            font-weight: 800;
+            font-size: 36px;
+        }
+
+        .tz-heading p {
+            color: #dbeafe;
+            margin-bottom: 0;
+        }
+
+    .tz-filter {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 35px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 5px 18px rgba(0,0,0,.05);
+    }
+
+        .tz-filter h4 {
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tz-filter label {
+            font-weight: 650;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .tz-filter .form-control,
+        .tz-filter .form-select {
+            min-height: 44px;
+            border-radius: 8px;
+        }
+
+    .tz-filter-btn {
+        background: #0f766e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 25px;
+        font-weight: 700;
+        width: 100%;
+    }
+
+        .tz-filter-btn:hover {
+            background: #115e59;
+            color: white;
+        }
+
+    .tz-reset-btn {
+        display: block;
+        text-align: center;
+        padding: 11px;
+        border: 1px solid #64748b;
+        border-radius: 8px;
+        color: #475569;
+        text-decoration: none;
+        font-weight: 650;
+    }
+
+        .tz-reset-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+    .tz-result-count {
+        color: #475569;
+        font-weight: 650;
+        margin-bottom: 18px;
+    }
+
+    .tz-product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        height: 100%;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 5px 18px rgba(0,0,0,.06);
+    }
+
+    .tz-product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+        padding: 15px;
+        background: #f8fafc;
+    }
+
+    .tz-product-body {
+        padding: 20px;
+    }
+
+    .tz-brand {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .tz-product-name {
+        color: #172554;
+        font-weight: 750;
+        font-size: 19px;
+        min-height: 48px;
+    }
+
+    .tz-price {
+        color: #0f766e;
+        font-size: 23px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .tz-stock {
+        padding: 12px;
+        background: #f1f5f9;
+        border-radius: 9px;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    .tz-in-stock {
+        color: #15803d;
+        font-weight: bold;
+    }
+
+    .tz-low-stock {
+        color: #b45309;
+        font-weight: bold;
+    }
+
+    .tz-out-stock {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .tz-cart-btn {
+        display: block;
+        width: 100%;
+        padding: 11px;
+        background: #0f766e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+        .tz-cart-btn:hover {
+            background: #115e59;
+            color: white;
+        }
+
+        .tz-cart-btn:disabled {
+            background: #94a3b8;
+        }
+
+    .tz-details-btn {
+        display: block;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #0f766e;
+        color: #0f766e;
+        text-decoration: none;
+        border-radius: 9px;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+        .tz-details-btn:hover {
+            background: #ecfdf5;
+            color: #115e59;
+        }
+
+    .tz-empty {
+        background: white;
+        padding: 40px;
+        text-align: center;
+        border-radius: 15px;
+        color: #64748b;
+    }
+</style>
+
+<div class="tz-products">
+    <div class="container">
+
+        <div class="tz-heading">
+            <h1>Explore Our Products</h1>
+            <p>Discover the latest electronics at amazing prices.</p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- FILTER SECTION -->
+
+        <div class="tz-filter">
+            <h4>Find Your Perfect Product</h4>
+
+            <form asp-controller="Products"
+                  asp-action="Index"
+                  method="get">
+
+                @if (!string.IsNullOrWhiteSpace(categoryName))
+                {
+                    <input type="hidden" name="categoryName"
+                           value="@categoryName" />
+                }
+
+                <div class="row g-3">
+
+                    <div class="col-md-6 col-lg-4">
+                        <label>Search Product</label>
+                        <input type="text"
+                               name="search"
+                               value="@search"
+                               class="form-control"
+                               placeholder="Search by name or brand..." />
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label>Category</label>
+                        <select name="categoryId" class="form-select">
+                            <option value="">All Categories</option>
+
+                            @foreach (var category in categories)
+                            {
+                                <option value="@category.Id"
+                                        selected="@(categoryId == category.Id)">
+                                    @category.Name
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <label>Brand</label>
+                        <select name="brand" class="form-select">
+                            <option value="">All Brands</option>
+
+                            @foreach (var item in brands)
+                            {
+                                <option value="@item"
+                                        selected="@(brand == item)">
+                                    @item
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <label>Minimum Price (Rs.)</label>
+                        <input type="number"
+                               name="minPrice"
+                               value="@ViewBag.MinPrice"
+                               min="0"
+                               class="form-control"
+                               placeholder="Minimum Price" />
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <label>Maximum Price (Rs.)</label>
+                        <input type="number"
+                               name="maxPrice"
+                               value="@ViewBag.MaxPrice"
+                               min="0"
+                               class="form-control"
+                               placeholder="Maximum Price" />
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <label>Availability</label>
+                        <select name="availability" class="form-select">
+                            <option value="">All Products</option>
+                            <option value="InStock"
+                                    selected="@(availability == "InStock")">
+                                In Stock
+                            </option>
+                            <option value="OutOfStock"
+                                    selected="@(availability == "OutOfStock")">
+                                Out of Stock
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <label>Sort By</label>
+                        <select name="sort" class="form-select">
+                            <option value="">Featured</option>
+                            <option value="newest"
+                                    selected="@(sort == "newest")">
+                                Newest First
+                            </option>
+                            <option value="price-low"
+                                    selected="@(sort == "price-low")">
+                                Price: Low to High
+                            </option>
+                            <option value="price-high"
+                                    selected="@(sort == "price-high")">
+                                Price: High to Low
+                            </option>
+                            <option value="name"
+                                    selected="@(sort == "name")">
+                                Name: A to Z
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <button type="submit" class="tz-filter-btn">
+                            Apply Filters
+                        </button>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a asp-controller="Products"
+                           asp-action="Index"
+                           class="tz-reset-btn">
+                            Reset All Filters
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="tz-result-count">
+            Showing @products.Count product(s)
+        </div>
+
+        @if (products.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var product in products)
+                {
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="tz-product-card">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl"
+                                     alt="@product.Name"
+                                     class="tz-product-image" />
+                            }
+                            else
+                            {
+                                <div class="tz-product-image d-flex align-items-center justify-content-center">
+                                    <span class="text-muted">No Image Available</span>
+                                </div>
+                            }
+
+                            <div class="tz-product-body">
+
+                                <div class="tz-brand">
+                                    @(product.Brand ?? "TechZone")
+                                </div>
+
+                                <h5 class="tz-product-name">
+                                    @product.Name
+                                </h5>
+
+                                <div class="tz-price">
+                                    Rs. @product.Price.ToString("N0")
+                                </div>
+
+                                <div class="tz-stock">
+                                    <div>
+                                        <strong>Available Stock:</strong>
+                                        @product.StockQuantity
+                                    </div>
+
+                                    @if (product.StockQuantity <= 0)
+                                    {
+                                        <span class="tz-out-stock">
+                                            Out of Stock
+                                        </span>
+                                    }
+                                    else if (product.StockQuantity <= 5)
+                                    {
+                                        <span class="tz-low-stock">
+                                            Low Stock
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tz-in-stock">
+                                            In Stock
+                                        </span>
+                                    }
+                                </div>
+
+                                @if (product.StockQuantity > 0)
+                                {
+                                    <form asp-controller="Cart"
+                                          asp-action="Add"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="productId"
+                                               value="@product.Id" />
+
+                                        <input type="hidden"
+                                               name="quantity"
+                                               value="1" />
+
+                                        <button type="submit" class="tz-cart-btn">
+                                            Add to Cart
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="tz-cart-btn"
+                                            disabled>
+                                        Out of Stock
+                                    </button>
+                                }
+
+                                <a asp-controller="Products"
+                                   asp-action="Details"
+                                   asp-route-id="@product.Id"
+                                   class="tz-details-btn">
+                                    View Details
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="tz-empty">
+                <h4>No Products Found</h4>
+                <p>Try changing your search or filters.</p>
+            </div>
+        }
+
+    </div>
+</div>

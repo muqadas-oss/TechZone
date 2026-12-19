@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.zip
+appsettings.Development.json
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.zip

@@ -1,0 +1,131 @@
+﻿@model IEnumerable<TechZone.Models.Address>
+
+@{
+    ViewData["Title"] = "My Addresses";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">My Addresses</h2>
+            <p class="text-muted">Manage your delivery addresses.</p>
+        </div>
+
+        <a asp-controller="Addresses"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Add New Address
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm p-5 text-center">
+            <h5>No saved addresses found.</h5>
+            <p class="text-muted">Add your first delivery address.</p>
+            <div>
+                <a asp-action="Create" class="btn btn-primary">
+                    Add Address
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var address in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between mb-3">
+                                <h5 class="fw-bold">
+                                    @address.FullName
+                                </h5>
+
+                                @if (address.IsDefault)
+                                {
+                                    <span class="badge bg-success">
+                                        Default
+                                    </span>
+                                }
+                            </div>
+
+                            <p class="mb-1">
+                                <strong>Phone:</strong> @address.PhoneNumber
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Address:</strong>
+                                @address.StreetAddress
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>City:</strong> @address.City
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>State:</strong> @address.State
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Postal Code:</strong> @address.PostalCode
+                            </p>
+
+                            <p>
+                                <strong>Country:</strong> @address.Country
+                            </p>
+
+                            <hr />
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@address.Id"
+                                   class="btn btn-outline-primary btn-sm">
+                                    Edit
+                                </a>
+
+                                @if (!address.IsDefault)
+                                {
+                                    <form asp-action="SetDefault"
+                                          asp-route-id="@address.Id"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-outline-success btn-sm">
+                                            Set Default
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="Delete"
+                                      asp-route-id="@address.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this address?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

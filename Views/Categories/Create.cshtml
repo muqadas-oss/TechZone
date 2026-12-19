@@ -1,0 +1,231 @@
+﻿@model TechZone.ViewModels.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Add New Category";
+}
+
+<style>
+    .category-create-page {
+        background: linear-gradient(135deg, #edf5f8, #e5f4f0);
+        padding: 35px 15px;
+        border-radius: 16px;
+    }
+
+    .category-create-card {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(0,0,0,.09);
+    }
+
+    .category-create-header {
+        background: linear-gradient(135deg, #102a43, #087e8b);
+        color: white;
+        padding: 30px;
+    }
+
+    .category-create-body {
+        padding: 30px;
+    }
+
+        .category-create-body .form-control {
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .category-create-body .form-label {
+            font-weight: 600;
+            color: #263746;
+        }
+
+    .save-category-btn {
+        background: #087e8b;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+        .save-category-btn:hover {
+            background: #075985;
+            color: white;
+        }
+
+    .category-icon {
+        font-size: 45px;
+        color: #087e8b;
+    }
+
+    .image-preview-box {
+        display: none;
+        margin-top: 15px;
+        padding: 12px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .image-preview {
+        width: 150px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .preview-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+    }
+</style>
+
+<div class="category-create-page">
+
+    <div class="category-create-card">
+
+        <div class="category-create-header">
+            <h2 class="fw-bold mb-2">
+                <i class="bi bi-grid-fill"></i>
+                Add New Category
+            </h2>
+
+            <p class="mb-0">
+                Create a new category for your TechZone electronics store.
+            </p>
+        </div>
+
+        <div class="category-create-body">
+
+            <div class="text-center mb-4">
+                <i class="bi bi-folder-plus category-icon"></i>
+
+                <h5 class="fw-bold mt-2">
+                    Category Information
+                </h5>
+
+                <p class="text-muted">
+                    Enter the details below to create your category.
+                </p>
+            </div>
+
+            <form asp-controller="Categories"
+                  asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Name" class="form-label"></label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Example: Smartphones" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Description"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Write category description..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="ImageFile"
+                           class="form-label"></label>
+
+                    <input asp-for="ImageFile"
+                           type="file"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp"
+                           id="categoryImageInput" />
+
+                    <span asp-validation-for="ImageFile"
+                          class="text-danger"></span>
+
+                    <small class="text-muted">
+                        Supported formats: JPG, JPEG, PNG and WEBP.
+                        Maximum size: 5 MB.
+                    </small>
+
+                    <div class="image-preview-box"
+                         id="imagePreviewBox">
+
+                        <div class="preview-title">
+                            Image Preview
+                        </div>
+
+                        <img id="categoryImagePreview"
+                             class="image-preview"
+                             alt="Category image preview" />
+
+                    </div>
+
+                </div>
+
+                <div class="form-check form-switch mb-4">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label fw-semibold"></label>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <button type="submit"
+                            class="save-category-btn">
+
+                        <i class="bi bi-check-circle"></i>
+                        Save Category
+
+                    </button>
+
+                    <a asp-controller="Categories"
+                       asp-action="Manage"
+                       class="btn btn-outline-secondary px-4">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    
+}

@@ -1,0 +1,194 @@
+﻿@model TechZone.ViewModels.ProductViewModel
+
+@{
+    ViewData["Title"] = "Add New Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .create-product-page {
+        min-height: 100vh;
+        padding: 45px 15px;
+        background: linear-gradient(135deg, #eef4f7, #e1f1f0);
+    }
+
+    .create-product-card {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(15, 40, 60, .10);
+    }
+
+    .create-product-header {
+        padding: 30px;
+        color: white;
+        background: linear-gradient(120deg, #102b46, #087e83);
+    }
+
+        .create-product-header h2 {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+    .create-product-body {
+        padding: 30px;
+    }
+
+        .create-product-body .form-control,
+        .create-product-body .form-select {
+            min-height: 46px;
+            border-radius: 10px;
+        }
+
+        .create-product-body textarea.form-control {
+            min-height: 120px;
+        }
+
+    .form-label {
+        color: #173b50;
+        font-weight: 700;
+    }
+
+    .save-product-btn {
+        background: #087e83;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+        .save-product-btn:hover {
+            background: #102b46;
+            color: white;
+        }
+
+    .image-help {
+        font-size: 13px;
+        color: #64748b;
+    }
+</style>
+
+<div class="create-product-page">
+    <div class="create-product-card">
+
+        <div class="create-product-header">
+            <h2><i class="bi bi-plus-circle"></i> Add New Product</h2>
+            <p class="mb-0">Add product details, stock and product image to TechZone.</p>
+        </div>
+
+        <div class="create-product-body">
+
+            <form asp-controller="Products"
+                  asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label">Product Name</label>
+                        <input asp-for="Name" class="form-control"
+                               placeholder="Enter product name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Brand" class="form-label">Brand</label>
+                        <input asp-for="Brand" class="form-control"
+                               placeholder="Enter brand name" />
+                        <span asp-validation-for="Brand" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control"
+                                  placeholder="Enter product description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label">Price (Rs.)</label>
+                        <input asp-for="Price" type="number" step="0.01"
+                               class="form-control" placeholder="Enter price" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="StockQuantity" class="form-label">Initial Stock Quantity</label>
+                        <input asp-for="StockQuantity" type="number"
+                               class="form-control" min="0"
+                               placeholder="Enter available quantity" />
+                        <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="CategoryId" class="form-label">Category</label>
+                        <select asp-for="CategoryId"
+                                asp-items="ViewBag.Categories"
+                                class="form-select">
+                            <option value="">Select Category</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ImageFile" class="form-label">Product Image</label>
+                        <input asp-for="ImageFile" type="file"
+                               class="form-control"
+                               accept="image/png,image/jpeg,image/webp" />
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+                        <div class="image-help mt-2">
+                            Select a JPG, PNG or WEBP product image.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-check mt-3">
+                            <input asp-for="IsFeatured" class="form-check-input" />
+                            <label asp-for="IsFeatured" class="form-check-label fw-semibold">
+                                Featured Product
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-check mt-3">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            <label asp-for="IsActive" class="form-check-label fw-semibold">
+                                Active Product
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex flex-wrap gap-3">
+                    <button type="submit" class="save-product-btn">
+                        <i class="bi bi-check-circle"></i> Save Product
+                    </button>
+
+                    <a asp-controller="Products"
+                       asp-action="Manage"
+                       class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

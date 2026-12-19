@@ -1,0 +1,297 @@
+﻿@model TechZone.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Secure Checkout</h2>
+        <p class="text-muted">
+            Complete your delivery information to place your order.
+        </p>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-controller="Checkout"
+          asp-action="Index"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="alert alert-danger"></div>
+
+        <div class="row g-4">
+
+            <!-- Delivery Information -->
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Delivery Information
+                        </h4>
+
+                        <p class="text-muted">
+                            Select a saved address or enter a new delivery address.
+                        </p>
+
+                        <!-- Saved Address Dropdown -->
+                        <div class="mb-4">
+                            <label asp-for="SelectedAddressId"
+                                   class="form-label fw-semibold">
+                                Select Saved Address
+                            </label>
+
+                            <select asp-for="SelectedAddressId"
+                                    asp-items="Model.SavedAddresses"
+                                    class="form-select"
+                                    id="savedAddress">
+
+                                <option value="">
+                                    -- Enter a New Address --
+                                </option>
+                            </select>
+
+                            <span asp-validation-for="SelectedAddressId"
+                                  class="text-danger"></span>
+
+                            <div class="mt-2">
+                                <a asp-controller="Addresses"
+                                   asp-action="Index"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Manage Saved Addresses
+                                </a>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">
+                            Customer Information
+                        </h5>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName"
+                                   class="form-label"></label>
+
+                            <input asp-for="FullName"
+                                   class="form-control"
+                                   placeholder="Enter your full name" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label"></label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   placeholder="03XXXXXXXXX" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">
+                            Delivery Address
+                        </h5>
+
+                        <div class="mb-3">
+                            <label asp-for="StreetAddress"
+                                   class="form-label"></label>
+
+                            <textarea asp-for="StreetAddress"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="House number, street, area"></textarea>
+
+                            <span asp-validation-for="StreetAddress"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="City"
+                                       class="form-label"></label>
+
+                                <input asp-for="City"
+                                       class="form-control"
+                                       placeholder="Enter city" />
+
+                                <span asp-validation-for="City"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="State"
+                                       class="form-label"></label>
+
+                                <input asp-for="State"
+                                       class="form-control"
+                                       placeholder="Enter state" />
+
+                                <span asp-validation-for="State"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PostalCode"
+                                       class="form-label"></label>
+
+                                <input asp-for="PostalCode"
+                                       class="form-control"
+                                       placeholder="Postal code" />
+
+                                <span asp-validation-for="PostalCode"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Country"
+                                       class="form-label"></label>
+
+                                <input asp-for="Country"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Country"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Payment Method
+                        </h4>
+
+                        <div class="border rounded p-3">
+
+                            <div class="form-check">
+                                <input asp-for="PaymentMethod"
+                                       class="form-check-input"
+                                       type="radio"
+                                       value="Cash on Delivery"
+                                       checked />
+
+                                <label class="form-check-label fw-semibold">
+                                    Cash on Delivery
+                                </label>
+                            </div>
+
+                            <small class="text-muted ms-4">
+                                Pay when your order is delivered.
+                            </small>
+
+                        </div>
+
+                        <span asp-validation-for="PaymentMethod"
+                              class="text-danger"></span>
+
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-3">
+                            Additional Notes
+                        </h5>
+
+                        <textarea asp-for="Notes"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Any special delivery instructions (optional)"></textarea>
+
+                        <span asp-validation-for="Notes"
+                              class="text-danger"></span>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Order Summary
+                        </h4>
+
+                        <p class="text-muted">
+                            Your cart items and final total will be
+                            processed securely when you place your order.
+                        </p>
+
+                        <hr />
+
+                        <div class="mb-3">
+                            <strong>Payment:</strong>
+                            <span class="float-end">
+                                Cash on Delivery
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <strong>Shipping:</strong>
+                            <span class="float-end text-success">
+                                Free
+                            </span>
+                        </div>
+
+                        <hr />
+
+                        <div class="alert alert-info">
+                            Your order will be confirmed after successful
+                            stock validation.
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+                            Place Order
+                        </button>
+
+                        <a asp-controller="Cart"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary w-100 mt-2">
+                            Back to Cart
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

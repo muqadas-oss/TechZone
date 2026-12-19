@@ -1,0 +1,242 @@
+﻿@model IEnumerable<TechZone.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<style>
+    .manage-categories {
+        min-height: 85vh;
+        padding: 35px 15px;
+        background: #f3f6fb;
+    }
+
+    .category-container {
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .category-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .category-heading h2 {
+            color: #123b4a;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .add-category {
+        background: #087f8c;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .add-category:hover {
+            background: #065f68;
+            color: white;
+        }
+
+    .category-table-card {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        overflow-x: auto;
+    }
+
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .category-table th {
+            background: #123b4a;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .category-table td {
+            padding: 13px 15px;
+            border-bottom: 1px solid #e8edf2;
+            vertical-align: middle;
+        }
+
+    .category-image {
+        width: 75px;
+        height: 65px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #f1f5f9;
+    }
+
+    .no-image {
+        width: 75px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e9f0f5;
+        border-radius: 8px;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .status-active {
+        color: #15803d;
+        font-weight: 700;
+    }
+
+    .status-inactive {
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+    .action-link {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin: 3px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .edit-link {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .delete-link {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 30px;
+        color: #64748b;
+    }
+</style>
+
+<div class="manage-categories">
+    <div class="category-container">
+
+        <div class="category-heading">
+            <h2>Manage Categories</h2>
+
+            <a asp-controller="Categories"
+               asp-action="Create"
+               class="add-category">
+                + Add New Category
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="category-table-card">
+
+            @if (Model != null && Model.Any())
+            {
+                <table class="category-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                                    {
+                                        <img src="@Url.Content(category.ImageUrl)"
+                                             alt="@category.Name"
+                                             class="category-image" />
+                                    }
+                                    else
+                                    {
+                                        <div class="no-image">
+                                            No Image
+                                        </div>
+                                    }
+                                </td>
+
+                                <td>
+                                    <strong>@category.Name</strong>
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(category.Description)
+                                        ? "No description"
+                                        : category.Description)
+                                </td>
+
+                                <td>
+                                    @if (category.IsActive)
+                                    {
+                                        <span class="status-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-inactive">Inactive</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @category.CreatedAt.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    <a asp-controller="Categories"
+                                       asp-action="Edit"
+                                       asp-route-id="@category.Id"
+                                       class="action-link edit-link">
+                                        Edit
+                                    </a>
+
+                                    <a asp-controller="Categories"
+                                       asp-action="Delete"
+                                       asp-route-id="@category.Id"
+                                       class="action-link delete-link">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-message">
+                    No categories found.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

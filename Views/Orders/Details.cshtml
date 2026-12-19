@@ -1,0 +1,220 @@
+﻿@model TechZone.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<style>
+    .order-page {
+        min-height: 85vh;
+        padding: 45px 0;
+        background: linear-gradient(135deg, #e0f2fe, #ecfdf5);
+    }
+
+    .order-card {
+        border: 0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .order-header {
+        background: linear-gradient(120deg, #0f172a, #0f766e);
+        color: white;
+        padding: 28px;
+    }
+
+    .action-btn {
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-weight: 600;
+        margin: 5px;
+    }
+
+    .info-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+        margin: 20px 0;
+    }
+</style>
+<div class="order-page">
+    <div class="container">
+        <div class="card shadow-lg order-card">
+            <div class="order-header">
+                <h3>Order Management</h3>
+                <p class="mb-0">Review and manage customer orders</p>
+            </div>
+
+            <div class="card-body p-4">
+
+                <h5>Order Information</h5>
+
+                <p><strong>Order ID:</strong> #@Model.Id</p>
+                <p><strong>Order Number:</strong> @Model.OrderNumber</p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    <span class="badge bg-info text-dark">
+                        @Model.OrderStatus
+                    </span>
+                </p>
+
+                <hr />
+
+                <div class="info-box">
+                    <h5>Payment Information</h5>
+
+                    @if (Model.Payment != null)
+                    {
+                        <p>
+                            <strong>Payment Method:</strong>
+                            @Model.Payment.PaymentMethod
+                        </p>
+
+                        <p>
+                            <strong>Payment Amount:</strong>
+                            Rs. @Model.Payment.Amount.ToString("N2")
+                        </p>
+
+                        <p>
+                            <strong>Payment Status:</strong>
+
+                            @if (Model.Payment.PaymentStatus == "Paid")
+                            {
+                                <span class="badge bg-success">Paid</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @Model.Payment.PaymentStatus
+                                </span>
+                            }
+                        </p>
+
+                        @if (Model.Payment.PaidAt.HasValue)
+                        {
+                            <p>
+                                <strong>Paid At:</strong>
+                                @Model.Payment.PaidAt.Value.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")
+                            </p>
+                        }
+
+                        @if (Model.OrderStatus == "Delivered" &&
+                             Model.Payment.PaymentStatus != "Paid" &&
+                             Model.Payment.PaymentMethod == "Cash on Delivery")
+                        {
+                            <form asp-controller="Orders"
+                                  asp-action="MarkPaymentAsPaid"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@Model.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-success action-btn"
+                                        onclick="return confirm('Have you actually received the cash payment?');">
+                                    Mark Payment as Paid
+                                </button>
+                            </form>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-danger">
+                            No payment record found for this order.
+                        </p>
+                    }
+                </div>
+
+                @if (Model.OrderStatus != "Delivered" &&
+                     Model.OrderStatus != "Cancelled")
+                {
+                    <h5 class="mb-3">Admin Actions</h5>
+
+                    <form asp-controller="Orders"
+                          asp-action="UpdateStatus"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        @if (Model.OrderStatus == "Pending")
+                        {
+                            <button type="submit"
+                                    name="status"
+                                    value="Processing"
+                                    class="btn btn-success action-btn">
+                                Approve Order
+                            </button>
+
+                            <button type="submit"
+                                    name="status"
+                                    value="Cancelled"
+                                    class="btn btn-danger action-btn"
+                                    onclick="return confirm('Are you sure you want to reject this order?');">
+                                Reject Order
+                            </button>
+                        }
+
+                        @if (Model.OrderStatus == "Processing")
+                        {
+                            <button type="submit"
+                                    name="status"
+                                    value="Shipped"
+                                    class="btn btn-primary action-btn">
+                                Send for Delivery
+                            </button>
+                        }
+
+                        @if (Model.OrderStatus == "Shipped")
+                        {
+                            <button type="submit"
+                                    name="status"
+                                    value="Delivered"
+                                    class="btn btn-success action-btn">
+                                Mark as Delivered
+                            </button>
+                        }
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        This order is @Model.OrderStatus and cannot be updated.
+                    </div>
+                }
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success mt-3">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <hr />
+
+                <a asp-controller="Orders"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Back to Orders
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>

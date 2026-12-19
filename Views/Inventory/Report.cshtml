@@ -1,0 +1,208 @@
+﻿@model TechZone.ViewModels.InventoryReportViewModel
+
+@{
+    ViewData["Title"] = "Inventory Reports";
+}
+
+<style>
+    .report-page {
+        background: #f3f6fb;
+        min-height: 100vh;
+        padding: 35px 0 60px;
+        font-family: Arial, sans-serif;
+    }
+
+    .report-container {
+        max-width: 1250px;
+        margin: auto;
+        padding: 0 20px;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #123b65, #2563eb);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+        .report-header h2 {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+    .report-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .report-stat {
+        background: white;
+        padding: 22px;
+        border-radius: 13px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+        .report-stat h6 {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .report-stat h3 {
+            font-weight: bold;
+            color: #123b65;
+        }
+
+    .report-card {
+        background: white;
+        padding: 22px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        overflow-x: auto;
+    }
+
+    .report-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+        .report-table th,
+        .report-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .report-table th {
+            background: #f8fafc;
+        }
+
+    .status-low {
+        color: #d97706;
+        font-weight: bold;
+    }
+
+    .status-out {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .status-good {
+        color: #16a34a;
+        font-weight: bold;
+    }
+</style>
+<div class="report-page">
+    <div class="report-container">
+        <div class="report-header">
+            <h2>Inventory Reports</h2>
+            <p>Complete overview of product stock and inventory value.</p>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-stat">
+                <h6>Total Products</h6>
+                <h3>@Model.TotalProducts</h3>
+            </div>
+
+            <div class="report-stat">
+                <h6>Available Products</h6>
+                <h3>@Model.AvailableProducts</h3>
+            </div>
+
+            <div class="report-stat">
+                <h6>Low Stock Products</h6>
+                <h3>@Model.LowStockProducts</h3>
+            </div>
+
+            <div class="report-stat">
+                <h6>Out of Stock</h6>
+                <h3>@Model.OutOfStockProducts</h3>
+            </div>
+
+            <div class="report-stat">
+                <h6>Total Stock Quantity</h6>
+                <h3>@Model.TotalStockQuantity</h3>
+            </div>
+
+            <div class="report-stat">
+                <h6>Inventory Value</h6>
+                <h3>Rs. @Model.TotalInventoryValue.ToString("N2")</h3>
+            </div>
+
+        </div>
+
+        <div class="report-card">
+            <h4 class="mb-3">Product Stock Report</h4>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Stock Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Stock Value</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Products != null && Model.Products.Any())
+                    {
+                        @foreach (var product in Model.Products)
+                        {
+                            <tr>
+                                <td><strong>@product.ProductName</strong></td>
+                                <td>@product.CategoryName</td>
+                                <td>@product.StockQuantity</td>
+                                <td>Rs. @product.Price.ToString("N2")</td>
+                                <td>Rs. @product.StockValue.ToString("N2")</td>
+                                <td>
+                                    @if (product.StockStatus == "Out of Stock")
+                                    {
+                                        <span class="status-out">@product.StockStatus</span>
+                                    }
+                                    else if (product.StockStatus == "Low Stock")
+                                    {
+                                        <span class="status-low">@product.StockStatus</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-good">@product.StockStatus</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No inventory records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Inventory" asp-action="Index"
+               class="btn btn-primary">
+                Manage Inventory
+            </a>
+
+            <a asp-controller="Admin" asp-action="Dashboard"
+               class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>

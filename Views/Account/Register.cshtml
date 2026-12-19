@@ -1,0 +1,182 @@
+﻿@model TechZone.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .register-page {
+        min-height: 85vh;
+        padding: 55px 15px;
+        background: linear-gradient(135deg, #071b33, #123f58, #087e83);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 650px;
+        background: white;
+        border-radius: 22px;
+        padding: 38px;
+        box-shadow: 0 20px 55px rgba(0,0,0,.25);
+    }
+
+    .register-heading {
+        color: #123f58;
+        font-weight: 800;
+    }
+
+    .register-subtitle {
+        color: #718096;
+    }
+
+    .register-card .form-control {
+        border-radius: 10px;
+        padding: 12px 14px;
+        border: 1px solid #dce3eb;
+    }
+
+    .register-card .form-control:focus {
+        border-color: #087e83;
+        box-shadow: 0 0 0 3px rgba(8,126,131,.12);
+    }
+
+    .register-btn {
+        background: linear-gradient(90deg, #087e83, #123f58);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-weight: 700;
+    }
+
+    .register-btn:hover {
+        color: white;
+        opacity: .92;
+    }
+
+    .register-icon {
+        font-size: 42px;
+        color: #087e83;
+    }
+</style>
+
+<div class="register-page">
+    <div class="register-card">
+
+        <div class="text-center mb-4">
+            <div class="register-icon">🛍️</div>
+            <h2 class="register-heading mt-2">Create Your Account</h2>
+            <p class="register-subtitle">
+                Join TechZone and explore amazing electronics.
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FullName" class="form-label fw-semibold"></label>
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Enter your full name" />
+                    <span asp-validation-for="FullName"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="example@email.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                    <input asp-for="PhoneNumber"
+                           class="form-control"
+                           placeholder="03XXXXXXXXX" />
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="City" class="form-label fw-semibold"></label>
+                    <input asp-for="City"
+                           class="form-control"
+                           placeholder="Your city" />
+                    <span asp-validation-for="City"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label asp-for="Address" class="form-label fw-semibold"></label>
+                    <input asp-for="Address"
+                           class="form-control"
+                           placeholder="Enter your address" />
+                    <span asp-validation-for="Address"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PostalCode" class="form-label fw-semibold"></label>
+                    <input asp-for="PostalCode"
+                           class="form-control"
+                           placeholder="Postal code" />
+                    <span asp-validation-for="PostalCode"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Create password" />
+                    <span asp-validation-for="Password"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 mb-4">
+                    <label asp-for="ConfirmPassword"
+                           class="form-label fw-semibold"></label>
+                    <input asp-for="ConfirmPassword"
+                           class="form-control"
+                           placeholder="Confirm your password" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger small"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn register-btn w-100">
+                Create Account
+            </button>
+
+            <p class="text-center mt-4 mb-0">
+                Already have an account?
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="fw-bold text-decoration-none"
+                   style="color:#087e83;">
+                    Login Here
+                </a>
+            </p>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

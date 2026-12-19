@@ -1,0 +1,512 @@
+﻿@model TechZone.Models.Product
+
+@using TechZone.Models
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Product Details";
+
+    var reviews = ViewBag.Reviews as IEnumerable<Review>
+                  ?? Enumerable.Empty<Review>();
+
+    var averageRating = reviews.Any()
+        ? reviews.Average(r => r.Rating)
+        : 0;
+
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    var alreadyReviewed = reviews.Any(r => r.UserId == userId);
+}
+
+<style>
+    .product-details-page {
+        background: #f3f6fb;
+        min-height: 100vh;
+        padding: 45px 0;
+    }
+
+    .details-card {
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(15, 35, 60, .09);
+    }
+
+    .product-image-area {
+        background: linear-gradient(135deg, #e7f0f8, #e0f7f4);
+        padding: 35px;
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-main-image {
+        width: 100%;
+        max-height: 390px;
+        object-fit: contain;
+        border-radius: 15px;
+    }
+
+    .product-information {
+        padding: 40px;
+    }
+
+    .product-brand {
+        color: #078b91;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 13px;
+    }
+
+    .product-title {
+        font-size: 30px;
+        color: #102b50;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .product-price {
+        color: #078b78;
+        font-size: 29px;
+        font-weight: 800;
+        margin: 20px 0;
+    }
+
+    .product-description {
+        color: #64748b;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+    .detail-info {
+        background: #f5f8fc;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 12px;
+    }
+
+    .stock-available {
+        color: #087443;
+        font-weight: 700;
+    }
+
+    .stock-unavailable {
+        color: #dc3545;
+        font-weight: 700;
+    }
+
+    .quantity-box {
+        max-width: 180px;
+        margin-bottom: 18px;
+    }
+
+        .quantity-box label {
+            color: #102b50;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .quantity-box input {
+            border-radius: 9px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+        }
+
+    .primary-action {
+        background: linear-gradient(120deg, #102b50, #078b91);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 25px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .primary-action:hover {
+            color: white;
+            opacity: .9;
+        }
+
+    .review-section {
+        background: white;
+        padding: 30px;
+        margin-top: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(15, 35, 60, .06);
+    }
+
+    .section-title {
+        color: #102b50;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .review-card {
+        background: #f7f9fc;
+        border: 1px solid #edf0f5;
+        border-radius: 13px;
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+
+    .review-stars {
+        color: #f5a623;
+        font-size: 19px;
+    }
+
+    .review-form {
+        background: #f4f8fb;
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+        .review-form label {
+            color: #183653;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .review-form .form-control,
+        .review-form .form-select {
+            border-radius: 9px;
+            padding: 11px;
+        }
+
+    .rating-summary {
+        background: #e8f6f4;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    @@media(max-width: 768px) {
+        .product-information {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 24px;
+        }
+
+        .product-image-area {
+            min-height: 280px;
+        }
+    }
+</style>
+
+<div class="product-details-page">
+    <div class="container">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- Product Details -->
+
+        <div class="details-card">
+            <div class="row g-0">
+
+                <div class="col-lg-6">
+                    <div class="product-image-area">
+
+                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                        {
+                            <img src="@Url.Content(Model.ImageUrl)"
+                                 alt="@Model.Name"
+                                 class="product-main-image" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-image display-1 text-secondary"></i>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="product-information">
+
+                        <div class="product-brand">
+                            @(Model.Brand ?? "TechZone")
+                        </div>
+
+                        <h1 class="product-title">
+                            @Model.Name
+                        </h1>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="review-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi @(i <= Math.Round(averageRating) ? "bi-star-fill" : "bi-star")"></i>
+                                }
+                            </span>
+
+                            <span class="text-muted small">
+                                @reviews.Count() Reviews
+                            </span>
+                        </div>
+
+                        <div class="product-price">
+                            Rs. @Model.Price.ToString("N2")
+                        </div>
+
+                        <p class="product-description">
+                            @Model.Description
+                        </p>
+
+                        <div class="detail-info">
+                            <strong>Category:</strong>
+                            @(Model.Category?.Name ?? "General")
+                        </div>
+
+                        <div class="detail-info">
+                            <strong>Brand:</strong>
+                            @(Model.Brand ?? "Not specified")
+                        </div>
+
+                        <div class="detail-info">
+                            <strong>Availability:</strong>
+
+                            @if (Model.IsActive && Model.StockQuantity > 0)
+                            {
+                                <span class="stock-available">
+                                    In Stock (@Model.StockQuantity)
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="stock-unavailable">
+                                    Out of Stock
+                                </span>
+                            }
+                        </div>
+
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+
+                            @if (Model.IsActive && Model.StockQuantity > 0)
+                            {
+                                <form asp-controller="Cart"
+                                      asp-action="Add"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@Model.Id" />
+
+                                    <div class="quantity-box">
+                                        <label for="quantity">
+                                            Select Quantity
+                                        </label>
+
+                                        <input type="number"
+                                               id="quantity"
+                                               name="quantity"
+                                               class="form-control"
+                                               value="1"
+                                               min="1"
+                                               max="@Model.StockQuantity"
+                                               step="1"
+                                               required />
+
+                                        <small class="text-muted">
+                                            Maximum available:
+                                            @Model.StockQuantity
+                                        </small>
+                                    </div>
+
+                                    <button type="submit"
+                                            class="primary-action">
+                                        <i class="bi bi-cart-plus me-2"></i>
+                                        Add to Cart
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary"
+                                        disabled>
+                                    Out of Stock
+                                </button>
+                            }
+
+                            <a asp-controller="Products"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Back to Products
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+
+        <div class="review-section">
+
+            <h3 class="section-title">
+                <i class="bi bi-star-half me-2"></i>
+                Customer Reviews
+            </h3>
+
+            <div class="rating-summary">
+                <h4 class="fw-bold mb-1">
+                    @averageRating.ToString("0.0") / 5
+                </h4>
+
+                <div class="review-stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="bi @(i <= Math.Round(averageRating) ? "bi-star-fill" : "bi-star")"></i>
+                    }
+                </div>
+
+                <small class="text-muted">
+                    Based on @reviews.Count() approved reviews
+                </small>
+            </div>
+
+            @if (reviews.Any())
+            {
+                @foreach (var review in reviews.OrderByDescending(r => r.CreatedAt))
+                {
+                    <div class="review-card">
+
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <strong class="text-dark">
+                                @(review.User?.FullName ?? "Customer")
+                            </strong>
+
+                            <small class="text-muted">
+                                @review.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                            </small>
+                        </div>
+
+                        <div class="review-stars my-2">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi @(i <= review.Rating ? "bi-star-fill" : "bi-star")"></i>
+                            }
+                        </div>
+
+                        <p class="mb-0 text-secondary">
+                            @review.Comment
+                        </p>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-light border">
+                    No approved reviews yet. Be the first to share your experience after purchasing this product.
+                </div>
+            }
+
+            <!-- Write Review -->
+            @if (User.Identity?.IsAuthenticated == true &&
+                             User.IsInRole("Customer"))
+            {
+                @if (!alreadyReviewed)
+                {
+                    <div class="review-form">
+
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Write Your Review
+                        </h5>
+
+                        <form asp-controller="Reviews"
+                              asp-action="Create"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="ProductId"
+                                   value="@Model.Id" />
+
+                            <div class="mb-3">
+                                <label for="Rating">Your Rating</label>
+
+                                <select name="Rating"
+                                        id="Rating"
+                                        class="form-select"
+                                        required>
+                                    <option value="">Select Rating</option>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="1">1 - Poor</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="Comment">Your Comment</label>
+
+                                <textarea name="Comment"
+                                          id="Comment"
+                                          class="form-control"
+                                          rows="4"
+                                          minlength="5"
+                                          maxlength="1000"
+                                          placeholder="Share your experience with this product..."
+                                          required></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="primary-action">
+                                <i class="bi bi-send me-2"></i>
+                                Submit Review
+                            </button>
+
+                            <p class="text-muted small mt-3 mb-0">
+                                Your review will appear after Admin approval.
+                            </p>
+
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info mt-4">
+                        You have already submitted a review for this product.
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info mt-4">
+                    Please login as a Customer to submit a review.
+
+                    <a asp-controller="Account"
+                       asp-action="Login">
+                        Login here
+                    </a>
+                </div>
+            }
+
+        </div>
+
+    </div>
+</div>
