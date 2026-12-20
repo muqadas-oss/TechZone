@@ -68,3 +68,45 @@ Do not upload passwords, private keys, or real database credentials to GitHub. U
 
 ## GitHub Repository
 https://github.com/muqadas-oss/TechZone
+
+Docker Setup
+
+TechZone can be run using Docker and Docker Compose.
+
+Requirements
+
+- Docker Desktop
+- .NET 10
+- SQL Server 2022
+
+Configuration
+
+Create a ".env" file in the project root folder:
+
+DB_CONNECTION=Server=host.docker.internal,1433;Database=TechZoneDb;User Id=sa;Password=YOUR_SA_PASSWORD;TrustServerCertificate=True;Encrypt=False
+
+Replace "YOUR_SA_PASSWORD" with your local SQL Server password.
+
+Run the Application
+
+Build and start the application:
+
+docker compose up -d --build
+
+Check running containers:
+
+docker compose ps
+
+Open the application in your browser:
+
+http://localhost:8080
+
+Stop the application:
+
+docker compose down
+
+Security
+
+- The ".env" file is excluded from Git using ".gitignore".
+- Never upload database passwords or private credentials to GitHub.
+- Use your own database configuration when running the project.
