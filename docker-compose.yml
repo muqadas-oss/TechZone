@@ -1,0 +1,11 @@
+﻿services:
+  techzone:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: techzone-container
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "${DB_CONNECTION}"

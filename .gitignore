@@ -13,3 +13,5 @@ obj/
 *.user
 *.suo
 *.zip
+.env
+docker-compose.override.yml
