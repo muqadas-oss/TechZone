@@ -25,5 +25,8 @@ jobs:
       - name: Build Project
         run: dotnet build TechZone.csproj --no-restore --configuration Release
 
+      - name: Run Automated Tests
+        run: dotnet test TechZone.UnitTests/TechZone.UnitTests.csproj --configuration Release
+
       - name: Build Docker Image
         run: docker build -t techzone:ci .
