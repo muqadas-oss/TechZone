@@ -11,16 +11,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
+    - name: Code Le Lo
       uses: actions/checkout@v4
 
-    - name: Setup .NET
+    - name: .NET Setup
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '10.0.x'
 
-    - name: Restore Dependencies
-      run: dotnet restore ./TechZone.csproj
+    - name: NuGet Packages Install
+      run: dotnet restore TechZone/TechZone.csproj
 
-    - name: Build Project
-      run: dotnet build ./TechZone.csproj --configuration Release --no-restore
+    - name: Sirf Main Project Build Karo — Tests Shuru Mat Karo
+      run: dotnet build TechZone/TechZone.csproj --configuration Release --no-restore
