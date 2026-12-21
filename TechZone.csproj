@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -29,6 +29,13 @@
 
   <ItemGroup>
     <None Include=".github\workflows\dotnet.yml" />
+  </ItemGroup>
+
+  <!-- ✅ یہ نئی لائنیں شامل کی ہیں -->
+  <ItemGroup>
+    <Compile Remove="TechZone.UntilTests/**/*.cs" />
+    <None Remove="TechZone.UntilTests/**/*" />
+    <EmbeddedResource Remove="TechZone.UntilTests/**/*" />
   </ItemGroup>
 
 </Project>
