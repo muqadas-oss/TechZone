@@ -26,10 +26,10 @@ jobs:
       run: dotnet build TechZone.csproj --configuration Release --no-restore
 
     - name: Restore Test Project
-      run: dotnet restore TechZone.UnitTests/TechZone.UnitTests.csproj
+      run: dotnet restore TechZone.UntilTests/TechZone.UntilTests.csproj
 
     - name: Build Test Project
-      run: dotnet build TechZone.UnitTests/TechZone.UnitTests.csproj --configuration Release --no-restore
+      run: dotnet build TechZone.UntilTests/TechZone.UntilTests.csproj --configuration Release --no-restore
 
     - name: Run Tests
-      run: dotnet test TechZone.UnitTests/TechZone.UnitTests.csproj --configuration Release --no-build
+      run: dotnet test TechZone.UntilTests/TechZone.UntilTests.csproj --configuration Release --no-build
