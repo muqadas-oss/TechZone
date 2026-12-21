@@ -19,8 +19,14 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Check Project File
+        run: |
+          pwd
+          ls -la
+          find . -name "TechZone.csproj"
+
       - name: Restore Dependencies
-        run: dotnet restore
+        run: dotnet restore ./TechZone.csproj
 
       - name: Build Project
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build ./TechZone.csproj --configuration Release --no-restore
